@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vandita Ginjala | Cyber Security Student</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 17, 32, 0.95);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #e5e7eb;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+            background: radial-gradient(circle at top, #172554, #0b1120 60%);
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            font-weight: normal;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: #38bdf8;
+            color: #0b1120;
+        }
+
+        .primary:hover {
+            background: #7dd3fc;
+            transform: translateY(-3px);
+        }
+
+        .secondary {
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+        }
+
+        .secondary:hover {
+            background: #38bdf8;
+            color: #0b1120;
+        }
+
+        /* GENERAL */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 50px;
+            color: #38bdf8;
+        }
+
+        /* ABOUT */
+
+        .about {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about p {
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        /* SKILLS */
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: #111827;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .skill-card h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: #cbd5e1;
+        }
+
+        /* PROJECTS */
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #111827;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: #38bdf8;
+        }
+
+        .project-card h3 {
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+
+        .project-card .tech {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: #cbd5e1;
+        }
+
+        /* EDUCATION */
+
+        .education-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .education-card {
+            background: #111827;
+            border-left: 4px solid #38bdf8;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .education-card h3 {
+            color: #38bdf8;
+        }
+
+        .education-card p {
+            color: #cbd5e1;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #cbd5e1;
+            margin: 10px;
+        }
+
+        .contact a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #1e293b;
+            color: #94a3b8;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav ul {
+                gap: 12px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero h2 {
+                font-size: 20px;
+            }
+
+            section {
+                padding: 70px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <div class="logo">VG.</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>Hi, I'm <span>Vandita</span></h1>
+
+            <h2>Cyber Security Student & Software Developer</h2>
+
+            <p>
+                Final-year B.Tech Computer Science and Engineering
+                (Cyber Security) student with a strong foundation in
+                Java, SQL, web development and data-driven applications.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#projects" class="btn primary">
+                    View My Projects
+                </a>
+
+                <a href="#contact" class="btn secondary">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about">
+
+            <p>
+                I am a final-year B.Tech Computer Science and Engineering
+                (Cyber Security) student at Mohan Babu University with a
+                CGPA of 9.59/10.
+            </p>
+
+            <br>
+
+            <p>
+                I have hands-on experience building projects involving
+                machine learning, full-stack web development and relational
+                database design. I enjoy learning new technologies and
+                building practical applications from idea to implementation.
+            </p>
+
+            <br>
+
+            <p>
+                I am currently looking for an Associate Software Engineer
+                opportunity where I can strengthen my backend development
+                skills and contribute to a structured engineering team.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <h2 class="section-title">Technical Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>Programming</h3>
+                <p>Java</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Web Development</h3>
+                <p>
+                    HTML, CSS, JavaScript, REST APIs, JSON
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Databases</h3>
+                <p>
+                    SQL, ER Modeling
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Data & ML</h3>
+                <p>
+                    Python, Scikit-learn, Pandas,
+                    NumPy, Matplotlib
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Soft Skills</h3>
+                <p>
+                    Communication, Adaptability,
+                    Teamwork, Fast Learning
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="projects-container">
+
+
+            <!-- MEDLY -->
+
+            <div class="project-card">
+
+                <h3>MEDLY</h3>
+
+                <div class="tech">
+                    Python · Scikit-learn · Pandas · NumPy · Matplotlib
+                </div>
+
+                <p>
+                    A machine learning health-prediction tool built using
+                    a supervised machine learning pipeline. The project
+                    covers data cleaning, feature preprocessing, model
+                    training and evaluation to generate predictions from
+                    health-related data.
+                </p>
+
+            </div>
+
+
+            <!-- AROUND TOWN -->
+
+            <div class="project-card">
+
+                <h3>Around Town</h3>
+
+                <div class="tech">
+                    HTML · CSS · JavaScript · REST APIs · JSON
+                </div>
+
+                <p>
+                    A responsive local places and services explorer that
+                    allows users to browse, search and view details of
+                    local places and services. Dynamic content is rendered
+                    from JSON API responses with client-side filtering
+                    and detail views.
+                </p>
+
+            </div>
+
+
+            <!-- EVENT MANAGEMENT -->
+
+            <div class="project-card">
+
+                <h3>Event Management System</h3>
+
+                <div class="tech">
+                    ER Diagrams · SQL
+                </div>
+
+                <p>
+                    A relational database system designed using a
+                    normalized ER schema representing events, participants,
+                    registrations and schedules. SQL queries were used to
+                    create, populate and retrieve relational data using
+                    multi-table joins.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+
+        <h2 class="section-title">Education</h2>
+
+        <div class="education-container">
+
+
+            <div class="education-card">
+
+                <h3>
+                    B.Tech – Computer Science and Engineering
+                    (Cyber Security)
+                </h3>
+
+                <p>
+                    Mohan Babu University, Tirupati
+                </p>
+
+                <p>
+                    2023 – 2027 | CGPA: 9.59/10
+                </p>
+
+            </div>
+
+
+            <div class="education-card">
+
+                <h3>Intermediate – Class XII</h3>
+
+                <p>
+                    Sarada Junior College, Vijayawada
+                </p>
+
+                <p>
+                    2023 | 95.5%
+                </p>
+
+            </div>
+
+
+            <div class="education-card">
+
+                <h3>Secondary School Certificate – Class X</h3>
+
+                <p>
+                    Sri Chaitanya Techno School, Vijayawada
+                </p>
+
+                <p>
+                    2021 | 100%
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <div class="contact">
+
+            <p>
+                📍 Vijayawada, Andhra Pradesh, India
+            </p>
+
+            <p>
+                📧
+                <a href="mailto:vanditaginjala@gmail.com">
+                    vanditaginjala@gmail.com
+                </a>
+            </p>
+
+            <p>
+                📞
+                <a href="tel:+918639365980">
+                    +91-8639365980
+                </a>
+            </p>
+
+            <p>
+                🔗
+                <a
+                    href="https://linkedin.com/in/vandita-ginjala-08a784352"
+                    target="_blank">
+                    LinkedIn
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Vandita Ginjala. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
